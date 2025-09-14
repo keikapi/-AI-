@@ -1,0 +1,292 @@
+/* メッセージアイテムのスタイル */
+
+.message-item {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  max-width: 80%;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  animation: slideInUp 0.5s ease-out;
+  position: relative;
+  overflow: hidden;
+}
+
+.message-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, rgba(102, 126, 234, 0.3) 50%, transparent 100%);
+}
+
+.message-item:hover {
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+  transform: translateY(-3px);
+}
+
+/* ユーザーメッセージ */
+.user-message {
+  align-self: flex-end;
+  margin-left: auto;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.user-message::before {
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.3) 50%, transparent 100%);
+}
+
+.user-message .message-header {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.user-message .message-icon .user-icon {
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+/* AIメッセージ */
+.ai-message {
+  align-self: flex-start;
+  margin-right: auto;
+  background: rgba(255, 255, 255, 0.95);
+  color: #2d3748;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.ai-message .message-header {
+  color: #4a5568;
+}
+
+.ai-message .message-icon .ai-icon {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: 2px solid rgba(102, 126, 234, 0.3);
+}
+
+/* メッセージヘッダー */
+.message-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.message-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.message-icon:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.user-icon, .ai-icon {
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  font-weight: 600;
+}
+
+.message-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.message-author {
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.025em;
+}
+
+.message-timestamp {
+  font-size: 0.8rem;
+  opacity: 0.8;
+  font-weight: 500;
+}
+
+/* メッセージコンテンツ */
+.message-content {
+  margin-bottom: 1rem;
+}
+
+.message-text {
+  line-height: 1.7;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  font-size: 1.05rem;
+  font-weight: 400;
+}
+
+/* メッセージフッター */
+.message-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.message-sequence {
+  font-size: 0.75rem;
+  opacity: 0.6;
+  font-style: italic;
+  font-weight: 500;
+  padding: 0.25rem 0.5rem;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 8px;
+}
+
+.user-message .message-sequence {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* 長いメッセージの処理 */
+.message-text {
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* リンクのスタイル */
+.message-text a {
+  color: inherit;
+  text-decoration: underline;
+  opacity: 0.8;
+  transition: all 0.2s ease;
+  padding: 0.1rem 0.2rem;
+  border-radius: 4px;
+}
+
+.message-text a:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.user-message .message-text a:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* コードブロックのスタイル */
+.message-text code {
+  background: rgba(0, 0, 0, 0.08);
+  padding: 0.3rem 0.6rem;
+  border-radius: 8px;
+  font-family: 'Courier New', 'Monaco', 'Consolas', monospace;
+  font-size: 0.9em;
+  font-weight: 500;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+}
+
+.message-text code:hover {
+  background: rgba(0, 0, 0, 0.12);
+  transform: translateY(-1px);
+}
+
+.user-message .message-text code {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.user-message .message-text code:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* アニメーション */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* レスポンシブデザイン */
+@media (max-width: 768px) {
+  .message-item {
+    max-width: 90%;
+    padding: 1.25rem;
+  }
+  
+  .message-header {
+    gap: 0.75rem;
+    margin-bottom: 0.875rem;
+  }
+  
+  .message-icon {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .user-icon, .ai-icon {
+    font-size: 1.2rem;
+  }
+  
+  .message-author {
+    font-size: 0.95rem;
+  }
+  
+  .message-timestamp {
+    font-size: 0.75rem;
+  }
+  
+  .message-text {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .message-item {
+    max-width: 95%;
+    padding: 1rem;
+  }
+  
+  .message-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .message-icon {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .user-icon, .ai-icon {
+    font-size: 1.1rem;
+  }
+  
+  .message-text {
+    font-size: 0.95rem;
+  }
+  
+  .message-author {
+    font-size: 0.9rem;
+  }
+  
+  .message-timestamp {
+    font-size: 0.7rem;
+  }
+}
